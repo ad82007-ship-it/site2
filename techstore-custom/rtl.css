@@ -1,0 +1,73 @@
+/*
+ * rtl.css — loaded automatically by WordPress when the site locale is RTL.
+ *
+ * The main stylesheet is written RTL-first using CSS logical properties
+ * (margin-inline, inset-inline, padding-inline, text-align: start), so the
+ * layout already mirrors itself correctly in right-to-left. This file only
+ * needs to fix the few remaining physical rules and third-party overrides.
+ */
+
+/* Ensure base direction is locked even if a plugin sets something else */
+body,
+#wpadminbar {
+	direction: rtl;
+	unicode-bidi: embed;
+}
+
+/* WooCommerce default widgets and blocks sometimes force LTR numerals */
+.woocommerce .woocommerce-message .button,
+.woocommerce-error .button,
+.woocommerce-info .button,
+.woocommerce-message .button {
+	float: inline-start;
+}
+
+/* WooCommerce star ratings render their glyph order LTR */
+.woocommerce .star-rating {
+	direction: ltr;
+	unicode-bidi: embed;
+}
+
+/* Sale flash anchors to the visual right (inline-start in RTL) */
+.woocommerce span.onsale {
+	inset-inline-start: 12px;
+	inset-inline-end: auto;
+}
+
+/* Keep Latin SKUs, prices and code readable inside RTL text */
+.woocommerce div.product .product_meta .sku,
+.woocommerce-Price-amount,
+code,
+kbd,
+samp,
+pre {
+	unicode-bidi: embed;
+	direction: ltr;
+}
+
+/* My Account navigation floats */
+.woocommerce-account .woocommerce-MyAccount-navigation {
+	float: inline-start;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content {
+	float: inline-end;
+}
+
+/* Cart remove icon position */
+.woocommerce a.remove {
+	margin-inline-start: auto;
+}
+
+/* Fullwidth alignment helpers in RTL */
+.alignleft {
+	float: right;
+	margin-left: 24px;
+	margin-right: 0;
+}
+
+.alignright {
+	float: left;
+	margin-right: 24px;
+	margin-left: 0;
+}

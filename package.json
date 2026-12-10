@@ -1,0 +1,10 @@
+{
+  "name": "techstore-custom-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TechStore Custom - WordPress + WooCommerce theme package. The theme is installed on WordPress; this build only produces a static preview page.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs"
+  }
+}
